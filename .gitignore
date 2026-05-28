@@ -1,0 +1,7 @@
+# Uploaded/generated images
+uploads/
+output/
+
+# Python cache
+__pycache__/
+*.pyc

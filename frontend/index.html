@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Encryption Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <header>
+    <div class="logo">Image Encryption Tool</div>
+    <div class="tagline">pixel-level encryption engine</div>
+    <div class="status-dot" id="statusDot" title="API Status"></div>
+  </header>
+
+  <main>
+
+    <section class="panel" id="uploadPanel">
+      <div class="panel-label">01 — INPUT</div>
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="40" height="40" rx="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 16v16M16 24l8-8 8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 36l10-10 6 6 6-8 10 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="drop-text">Drop image here</p>
+        <p class="drop-sub">or click to browse · PNG JPG BMP WEBP · max 10MB</p>
+        <input type="file" id="fileInput" accept="image/*" hidden />
+      </div>
+      <div class="preview-wrap hidden" id="previewWrap">
+        <img id="previewImg" alt="Preview" />
+        <div class="preview-meta" id="previewMeta"></div>
+        <button class="btn-ghost" id="clearBtn">✕ Clear</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-label">02 — CONFIGURE</div>
+      <div class="control-grid">
+
+        <div class="control-group">
+          <label>Method</label>
+          <div class="method-cards" id="methodCards">
+            <div class="method-card active" data-method="xor">
+              <div class="method-name">XOR Cipher</div>
+              <div class="method-desc">XORs every pixel channel with key. Self-inverse.</div>
+            </div>
+            <div class="method-card" data-method="shift">
+              <div class="method-name">Math Shift</div>
+              <div class="method-desc">Adds key mod 256 to each channel.</div>
+            </div>
+            <div class="method-card" data-method="swap">
+              <div class="method-name">Pixel Shuffle</div>
+              <div class="method-desc">Scrambles pixel positions via seeded RNG.</div>
+            </div>
+            <div class="method-card" data-method="channel">
+              <div class="method-name">Channel Rotation</div>
+              <div class="method-desc">Rotates RGB channels + XOR.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Key <span class="hint">(any integer)</span></label>
+          <div class="key-row">
+            <input type="number" id="keyInput" value="42" />
+            <button class="btn-ghost" id="randomKeyBtn">⟳ Random</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Operation</label>
+          <div class="mode-toggle">
+            <button class="mode-btn active" data-mode="encrypt">ENCRYPT</button>
+            <button class="mode-btn" data-mode="decrypt">DECRYPT</button>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="btn-primary" id="processBtn" disabled>
+        <span id="btnLabel">Process Image</span>
+        <div class="spinner hidden" id="spinner"></div>
+      </button>
+    </section>
+
+    <section class="panel hidden" id="outputPanel">
+      <div class="panel-label">03 — OUTPUT</div>
+      <div class="output-grid">
+        <img id="outputImg" alt="Result" />
+        <div>
+          <div class="info-table" id="infoTable"></div>
+          <div class="output-actions">
+            <button class="btn-primary" id="downloadBtn">↓ Download</button>
+            <button class="btn-ghost"  id="useAsInputBtn">→ Use as Input</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="error-bar hidden" id="errorBar"></div>
+
+  </main>
+
+  <footer>
+    <span>Image Encryption Tool</span>
+    <span>XOR · Shift · Shuffle · Channel Rotation</span>
+    <span>localhost:5000</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
